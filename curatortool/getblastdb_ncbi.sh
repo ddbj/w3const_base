@@ -86,6 +86,9 @@ mkdir -p -m 775 ${LOGDIR}
 getjsondb() {
     # curl -s -o ${JSONLOC}/${v}-metadata.json ${DBSRC2}/${v}-metadata.json
     mv -f ${JSONLOC}/tmp/${v}-metadata.json ${JSONLOC}/
+    if [ "${v}" = "taxdb" ]; then
+      sed -i 's@ftp://ftp.ncbi.nlm.nih.gov/blast/db//netmnt/vast01/bd/ftp_update/staging/@ftp://ftp.ncbi.nlm.nih.gov/blast/db/@' ${JSONLOC}/${v}-metadata.json
+    fi
     DBN=$(cat ${JSONLOC}/${v}-metadata.json | jq -r '."dbname"')
     NEWDAT+=("$DBN")
     FNUM=$(cat ${JSONLOC}/${v}-metadata.json | jq -r '."files" | length')
