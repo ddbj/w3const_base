@@ -48,8 +48,8 @@ DBNAME=("core_nt-nucl" \
 # cdd_delta has no metadata. Probably update is very rare.
 DBWOMETA=("cdd_delta")
 
-MAXTRY=5
-MAXDWJOBS=10
+MAXTRY=10
+MAXDWJOBS=15
 MAXDECOMPJOB=24
 BASE="${HOME}/work-kosuge"
 LOGDIR="${BASE}/log/getblastdb"
