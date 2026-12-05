@@ -135,8 +135,8 @@ getjsondb() {
         CNT=$(($CNT+1))
         echo 
         rm -f ${DATLOC}/${FNAME}
+        sleep 30
       fi
-      sleep 3
     done
     if [ "${FCHK}" = "MD5err" ]; then
       echo "$FNAME is broken" > ${LOGDIR}/${i}.err
